@@ -94,7 +94,8 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: radial-gradient(circle at 50% 48%, rgba(8, 16, 36, 0.25) 0%, rgba(4, 7, 16, 0.72) 100%);
+    background:
+      radial-gradient(ellipse 560px 260px at 50% 45%, rgba(3, 6, 16, 0.86) 0%, rgba(4, 8, 20, 0.68) 46%, rgba(4, 8, 20, 0.14) 76%, rgba(3, 5, 12, 0.45) 100%);
     pointer-events: auto;
     transition: opacity 0.25s ease;
   }
@@ -111,8 +112,8 @@
     text-transform: uppercase;
     padding: 5px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(36, 240, 255, 0.4);
-    background: rgba(6, 14, 30, 0.72);
+    border: 1px solid rgba(36, 240, 255, 0.45);
+    background: rgba(5, 11, 24, 0.86);
     margin-bottom: 14px;
     text-shadow: 0 0 12px rgba(36, 240, 255, 0.65);
   }
@@ -122,20 +123,20 @@
     letter-spacing: 0.06em;
     line-height: 1;
     text-align: center;
-    background: linear-gradient(180deg, #ffffff 0%, #98f6ff 52%, #24c8ff 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #aaf8ff 50%, #1ec8ff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 24px rgba(36, 240, 255, 0.48));
-    margin-bottom: 12px;
+    filter: drop-shadow(0 6px 18px rgba(2, 5, 14, 0.96)) drop-shadow(0 0 26px rgba(36, 240, 255, 0.56));
+    margin-bottom: 14px;
   }
   .title-sub {
     font-size: clamp(14px, 2.5vw, 18px);
-    color: #cde8ff;
+    color: #e4f3ff;
     text-align: center;
-    max-width: 480px;
-    line-height: 1.4;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    max-width: 500px;
+    line-height: 1.45;
+    text-shadow: 0 2px 14px rgba(2, 5, 14, 0.98), 0 0 22px rgba(2, 5, 14, 0.95);
     margin-bottom: 28px;
   }
   .play-cta {
@@ -1976,9 +1977,18 @@
   }
 
   function addBonusTime(sec, x, y) {
-    run.timeLeft = Math.min(run.maxTime + 12, run.timeLeft + sec);
-    chronoFlash = 0.55;
-    addFloatText(x, y, `+${sec.toFixed(1)}s`, '#24ff8a', 17, true);
+    const cap = 10.0;
+    const used = run.chronoBonus || 0;
+    if (used < cap) {
+      const gain = Math.min(sec, cap - used);
+      run.chronoBonus = used + gain;
+      run.timeLeft = Math.min(run.maxTime + cap, run.timeLeft + gain);
+      chronoFlash = 0.55;
+      addFloatText(x, y, `+${gain.toFixed(1)}s`, '#24ff8a', 17, true);
+    } else {
+      spawnShardDrop(x, y, 2.4 * run.sec.shardMult, '#24ff8a', 4);
+      addFloatText(x, y, 'CHRONO SURGE!', '#24ff8a', 15, true);
+    }
   }
 
   function triggerChainLightning(srcX, srcY, excludeId, baseDmg) {
@@ -2191,6 +2201,7 @@
       sec: secCfg,
       timeLeft: totalTime,
       maxTime: totalTime,
+      chronoBonus: 0,
       elapsed: 0,
       endDelay: 0,
       shardsEarned: 0,
