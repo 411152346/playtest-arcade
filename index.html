@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Playtest Arcade — COREBREAKER & ORBIT DROP</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:#070b16;color:#eef4ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+  .wrap{max-width:900px;width:100%}
+  h1{font-size:clamp(28px,4vw,42px);letter-spacing:2px;margin-bottom:8px;text-align:center}
+  p.sub{color:#8fa6cb;text-align:center;margin-bottom:32px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  a.card{display:block;text-decoration:none;color:inherit;background:linear-gradient(155deg,#111a33,#0b1122);border:1px solid rgba(120,180,255,.22);border-radius:18px;padding:28px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+  a.card:hover{transform:translateY(-4px);border-color:#53e2ff;box-shadow:0 16px 40px rgba(32,160,255,.18)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+  .t1{background:rgba(83,226,255,.14);color:#6be8ff}
+  .t2{background:rgba(255,112,186,.15);color:#ff89c5}
+  h2{font-size:26px;margin-bottom:10px}
+  p.desc{color:#a8bad8;line-height:1.55;font-size:14px;margin-bottom:20px}
+  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(90deg,#2fd4ff,#7a7bff);color:#060a14}
+  .b2{background:linear-gradient(90deg,#ff6ec7,#ffb347)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>PLAYTEST ARCADE</h1>
+    <p class="sub">Pick a prototype below — plays instantly on desktop &amp; mobile with sound.</p>
+    <div class="grid">
+      <a class="card" href="./corebreaker/">
+        <span class="tag t1">GAME 1 · ACTIVE INCREMENTAL</span>
+        <h2>COREBREAKER</h2>
+        <p class="desc">Move your cursor to zap glowing crystal nodes, trigger 5x Overdrive combos, and upgrade a 14-node circuit skill tree between 20-second runs.</p>
+        <span class="btn">PLAY COREBREAKER →</span>
+      </a>
+      <a class="card" href="./orbitdrop/">
+        <span class="tag t2">GAME 2 · PHYSICS MERGE</span>
+        <h2>ORBIT DROP</h2>
+        <p class="desc">Drop bouncy cosmic orbs to trigger chain-reaction merges across 11 tiers, armed with ZAP, SHAKE, and EVOLVE tactical skills.</p>
+        <span class="btn b2">PLAY ORBIT DROP →</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
